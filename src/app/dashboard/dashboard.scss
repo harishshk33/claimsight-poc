@@ -1,0 +1,22 @@
+.dashboard-header {
+  display: flex;
+  justify-content: end;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: wrap;
+  padding: 0 0 10px 0;
+}
+
+.page-title {
+  h2 {
+    margin: 0;
+    font-size: 22px;
+    font-weight: 600;
+  }
+
+  p {
+    margin: 4px 0 0;
+    color: #778197;
+    font-size: 13px;
+  }
+}

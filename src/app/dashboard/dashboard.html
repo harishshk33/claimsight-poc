@@ -1,0 +1,161 @@
+<div class="dashboard-header">
+  <app-header-filter></app-header-filter>
+</div>
+<div class="page-title">
+  <div>
+    <h1>Overview</h1>
+    <p>Here’s your claim denial intelligence for Oct 1 – Nov 30, 2026.</p>
+  </div>
+  <span class="chip">Synthetic dataset</span>
+</div>
+<div class="kpi-grid">
+  <article class="kpi-card">
+    <div class="kpi-top"><span>Submitted Claims</span><mat-icon>description</mat-icon></div>
+    <strong>12,486</strong><small class="positive">↗ 6.4% vs previous period</small>
+  </article>
+  <article class="kpi-card">
+    <div class="kpi-top">
+      <span>Denied Claims</span><mat-icon class="red">warning_amber</mat-icon>
+    </div>
+    <strong>1,842</strong><small class="negative">14.76% denial rate</small>
+  </article>
+  <article class="kpi-card">
+    <div class="kpi-top">
+      <span>Denied Amount</span><mat-icon class="orange">payments</mat-icon>
+    </div>
+    <strong>₹2.84 Cr</strong><small>Submitted claim value denied</small>
+  </article>
+  <article class="kpi-card">
+    <div class="kpi-top">
+      <span>Recurring Themes</span><mat-icon class="green">category</mat-icon>
+    </div>
+    <strong>12</strong><small class="warning-text">4 require attention</small>
+  </article>
+</div>
+<div class="dashboard-grid">
+  <article class="panel trend-panel">
+    <div class="panel-header">
+      <div>
+        <h3>Claim Denial Trend</h3>
+        <small>Monthly submitted vs denied claims</small>
+      </div>
+      <span class="chip">6 months</span>
+    </div>
+    <div class="chart-placeholder">
+      <div class="chart-legend">
+        <span><i class="blue-dot"></i>Submitted</span><span><i class="purple-dot"></i>Denied</span>
+      </div>
+      <svg viewBox="0 0 600 240" preserveAspectRatio="none">
+        <g class="grid-lines">
+          <line x1="0" y1="40" x2="600" y2="40" />
+          <line x1="0" y1="90" x2="600" y2="90" />
+          <line x1="0" y1="140" x2="600" y2="140" />
+          <line x1="0" y1="190" x2="600" y2="190" />
+        </g>
+        <polyline class="line-blue" points="10,150 110,142 210,128 310,125 410,110 510,88 590,66" />
+        <polyline
+          class="line-purple"
+          points="10,190 110,180 210,172 310,165 410,160 510,152 590,142"
+        />
+        <g class="chart-labels">
+          <text x="10" y="225">Jun</text>
+          <text x="110" y="225">Jul</text>
+          <text x="210" y="225">Aug</text>
+          <text x="310" y="225">Sep</text>
+          <text x="410" y="225">Oct</text>
+          <text x="510" y="225">Nov</text>
+        </g>
+      </svg>
+    </div>
+  </article>
+  <article class="panel themes-panel">
+    <div class="panel-header">
+      <div>
+        <h3>Top Operational Themes</h3>
+        <small>Ranked by denied amount</small>
+      </div>
+      <button class="link-button">View all →</button>
+    </div>
+    <div class="theme-row">
+      <span class="theme-dot red-dot"></span>
+      <div class="theme-info">
+        <strong>Authorization Process Failure</strong><small>186 claims · Radiology</small>
+      </div>
+      <strong>₹8.6L</strong><span class="positive">+32%</span>
+    </div>
+    <div class="theme-row">
+      <span class="theme-dot orange-dot"></span>
+      <div class="theme-info">
+        <strong>Patient Information Errors</strong><small>142 claims · Registration</small>
+      </div>
+      <strong>₹5.2L</strong><span class="negative">−4%</span>
+    </div>
+    <div class="theme-row">
+      <span class="theme-dot purple-dot"></span>
+      <div class="theme-info">
+        <strong>Coding Mismatch</strong><small>62 claims · Coding</small>
+      </div>
+      <strong>₹3.4L</strong><span class="positive">+24%</span>
+    </div>
+    <div class="theme-row">
+      <span class="theme-dot blue-dot"></span>
+      <div class="theme-info">
+        <strong>Late Claim Submission</strong><small>93 claims · Billing</small>
+      </div>
+      <strong>₹3.1L</strong><span class="positive">+18%</span>
+    </div>
+  </article>
+</div>
+<div class="dashboard-grid lower-grid">
+  <article class="panel department-panel">
+    <div class="panel-header">
+      <div>
+        <h3>Denials by Department</h3>
+        <small>Denied claim volume</small>
+      </div>
+    </div>
+    <div class="dept-bars">
+      <div class="dept-bar">
+        <span>Radiology</span>
+        <div class="bar-track"><i style="width: 88%"></i></div>
+        <b>328</b>
+      </div>
+      <div class="dept-bar">
+        <span>Cardiology</span>
+        <div class="bar-track"><i style="width: 74%"></i></div>
+        <b>275</b>
+      </div>
+      <div class="dept-bar">
+        <span>Registration</span>
+        <div class="bar-track"><i style="width: 64%"></i></div>
+        <b>231</b>
+      </div>
+      <div class="dept-bar">
+        <span>Billing</span>
+        <div class="bar-track"><i style="width: 54%"></i></div>
+        <b>194</b>
+      </div>
+      <div class="dept-bar">
+        <span>Coding</span>
+        <div class="bar-track"><i style="width: 43%"></i></div>
+        <b>152</b>
+      </div>
+    </div>
+  </article>
+  <article class="panel insight-panel">
+    <div class="insight-heading">
+      <mat-icon>auto_awesome</mat-icon><strong>Priority Insight</strong
+      ><span class="chip emerging">Emerging</span>
+    </div>
+    <h3>Authorization Process Failure is increasing</h3>
+    <p>
+      Denials increased <b>32%</b> vs the previous period. Radiology and Cardiology are the leading
+      contributing departments.
+    </p>
+    <div class="insight-stats">
+      <div><strong>186</strong><small>claims affected</small></div>
+      <div><strong>₹8.6L</strong><small>financial impact</small></div>
+    </div>
+    <button class="link-button">Explore theme →</button>
+  </article>
+</div>

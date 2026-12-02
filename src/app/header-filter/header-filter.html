@@ -1,0 +1,50 @@
+<div class="header-filters">
+  <!-- Filter 1: Date Range -->
+  <mat-form-field appearance="outline" class="filter-field date-filter">
+    <mat-label>Date range</mat-label>
+
+    <mat-date-range-input [rangePicker]="picker">
+      <input
+        matStartDate
+        placeholder="Start date"
+        [(ngModel)]="startDate"
+        (dateChange)="emitFilters()"
+      />
+
+      <input matEndDate placeholder="End date" [(ngModel)]="endDate" (dateChange)="emitFilters()" />
+    </mat-date-range-input>
+
+    <mat-datepicker-toggle matIconSuffix [for]="picker"> </mat-datepicker-toggle>
+
+    <mat-date-range-picker #picker> </mat-date-range-picker>
+  </mat-form-field>
+
+  <!-- Filter 2: Payer -->
+  <mat-form-field appearance="outline" class="filter-field">
+    <mat-label>Payer</mat-label>
+
+    <mat-select [(ngModel)]="selectedPayer" (selectionChange)="emitFilters()">
+      <mat-option value="All">All Payers</mat-option>
+      <mat-option value="ABC Health">ABC Health</mat-option>
+      <mat-option value="XYZ Insurance">XYZ Insurance</mat-option>
+      <mat-option value="Global Care">Global Care</mat-option>
+      <mat-option value="Medicare Plus">Medicare Plus</mat-option>
+    </mat-select>
+  </mat-form-field>
+
+  <!-- Filter 3: Department -->
+  <mat-form-field appearance="outline" class="filter-field">
+    <mat-label>Department</mat-label>
+
+    <mat-select [(ngModel)]="selectedDepartment" (selectionChange)="emitFilters()">
+      <mat-option value="All">All Departments</mat-option>
+      <mat-option value="Radiology">Radiology</mat-option>
+      <mat-option value="Cardiology">Cardiology</mat-option>
+      <mat-option value="Registration">Registration</mat-option>
+      <mat-option value="Billing">Billing</mat-option>
+      <mat-option value="Coding">Coding</mat-option>
+      <mat-option value="Orthopedics">Orthopedics</mat-option>
+      <mat-option value="Neurology">Neurology</mat-option>
+    </mat-select>
+  </mat-form-field>
+</div>

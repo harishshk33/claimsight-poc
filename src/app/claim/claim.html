@@ -1,0 +1,84 @@
+<div class="page-title">
+  <div>
+    <h1>Claims Explorer</h1>
+    <p>Review submitted, denied and paid claims in one place.</p>
+  </div>
+  <button class="primary-button" (click)="reload()">↻ Refresh</button>
+</div>
+<div class="panel claims-panel">
+  <div class="claim-toolbar">
+    <input
+      placeholder="Search Claim ID, Patient ID or Denial Description…"
+      [value]="search"
+      (input)="onSearch($event)"
+    /><select (change)="onStatus($event)">
+      <option value="">All Statuses</option>
+      <option>Denied</option>
+      <option>Paid</option>
+      <option>Submitted</option>
+      <option>Pending</option></select
+    ><select (change)="onPayer($event)">
+      <option value="">All Payers</option>
+      <option>ABC Health</option>
+      <option>XYZ Insurance</option>
+      <option>Global Care</option>
+    </select>
+  </div>
+  <div class="grid-summary">
+    <span
+      ><strong>{{ rows.length }}</strong> claims displayed</span
+    ><span class="chip">Synthetic claims</span>
+  </div>
+  <ag-grid-angular
+    class="ag-grid"
+    [theme]="gridTheme"
+    [rowData]="filteredRows"
+    [columnDefs]="columnDefs"
+    [defaultColDef]="defaultColDef"
+    [gridOptions]="gridOptions"
+    (rowClicked)="selectRow($event)"
+  />
+</div>
+<div class="drawer-backdrop" *ngIf="selected" (click)="selected = null">
+  <div class="claim-drawer" (click)="$event.stopPropagation()">
+    <div class="drawer-head">
+      <div>
+        <h2>Claim Details · {{ selected.claimId }}</h2>
+        <span class="status-pill" [class.denied]="selected.status === 'Denied'">{{
+          selected.status
+        }}</span>
+      </div>
+      <button class="close-button" (click)="selected = null">×</button>
+    </div>
+    <div class="drawer-section">
+      <h4>Claim Information</h4>
+      <div class="detail-grid">
+        <span>Patient ID</span><b>{{ selected.patientId }}</b
+        ><span>Submission Date</span><b>{{ selected.submissionDate }}</b
+        ><span>Payer</span><b>{{ selected.payer }}</b
+        ><span>Department</span><b>{{ selected.department }}</b
+        ><span>Category</span><b>{{ selected.category }}</b
+        ><span>Amount</span
+        ><b>{{ selected.submittedAmount | currency: 'INR' : 'symbol' : '1.0-0' }}</b>
+      </div>
+    </div>
+    <div class="drawer-section">
+      <h4>Denial Information</h4>
+      <div class="detail-grid">
+        <span>Denial Code</span><b>{{ selected.denialCode || '—' }}</b
+        ><span>Description</span><b>{{ selected.denialDescription || '—' }}</b
+        ><span>Operational Theme</span><b>{{ themeName(selected.themeId) }}</b>
+      </div>
+    </div>
+    <div class="classification-box">
+      <strong>Classification Explanation</strong>
+      <p>
+        {{
+          selected.denialDescription
+            ? 'The denial description is associated with the selected operational theme based on the synthetic POC theme mapping.'
+            : 'This claim does not have a denial reason because it is not denied.'
+        }}
+      </p>
+    </div>
+  </div>
+</div>
